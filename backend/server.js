@@ -4,7 +4,8 @@ import express from 'express';
 import path from 'path';
 import connectDb from './config/db.js';
 import authRoutes from './routes/authRoutes.js'
-
+import userRoutes from './routes/userRoutes.js'
+import taskRoutes from './routes/taskRoutes.js'
 config();
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -22,8 +23,8 @@ app.use(express.json());
 //Routes
 
 app.use('/api/auth', authRoutes);
-// app.use('/api/user', userRoutes);
-// app.use('/api/task', taskRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/tasks', taskRoutes);
 // app.use('/api/report', reportRoutes);
 
 
